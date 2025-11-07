@@ -4,6 +4,7 @@ import common.model.User;
 //import common.service.JobOwnerService;
 import job.model.JobOwner;
 import job.service.JobOwnerServiceImpl;
+import job.ui.JobOwnerPage.SubmitJobFrame.ViewJobFrame;
 import vccontroller.model.JobInfo;
 import vccontroller.model.JobReq;
 import vccontroller.service.VcControllerServiceImpl;
@@ -18,6 +19,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.DocumentEvent;
+import javax.swing.SpinnerDateModel;
+import java.util.Date;
 
 public class JobOwnerPage extends JFrame {
 
@@ -87,7 +90,7 @@ public class JobOwnerPage extends JFrame {
         
         buttonPanel.add(submitJob, gbc);
         buttonPanel.add(viewJob, gbc);
-        //
+        
 
         submitJob.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent event) {
@@ -134,17 +137,16 @@ public class JobOwnerPage extends JFrame {
                 }
 
 
-
-
             }
         });
     }
 
-    //Submit New Job
+    //Submit New Job, added calandar btn
     static class SubmitJobFrame extends JFrame {
 
         private JTextField jobName = new JTextField();
         private JTextField deadline = new JTextField();
+        private JButton calendarBtn = new JButton("Select");
         private JComboBox<String> reqs = new JComboBox<>(new String[] {"Low", "Medium", "High"});
 
         private void checkField(JButton estimateJob) {
@@ -193,7 +195,7 @@ public class JobOwnerPage extends JFrame {
         root.setBackground(background);
         root.setBorder(BorderFactory.createEmptyBorder(24,32,23,32));
 
-        JPanel form = new JPanel(new GridLayout(3, 2, 10, 10));
+        JPanel form = new JPanel(new GridLayout(4, 2, 10, 10));
         form.setOpaque(false);
             
         JLabel jobLabel = new JLabel("Job Name:");
@@ -204,13 +206,24 @@ public class JobOwnerPage extends JFrame {
         reqsLabel.setFont(labelfont);
 
         reqs.setSelectedIndex(-1);
+        
+        //calendar btn
+        calendarBtn.setFont(new Font("SansSerif",Font.PLAIN, 14));
+        calendarBtn.setPreferredSize(new Dimension(40, 25));
+        calendarBtn.setFocusPainted(false);
+        calendarBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        
+        JPanel deadlinePanel = new JPanel(new BorderLayout());
+        deadlinePanel.add(deadline, BorderLayout.CENTER);
+        deadlinePanel.add(calendarBtn, BorderLayout.EAST);
 
         form.add(jobLabel);
         form.add(jobName);
         form.add(deadlineLabel);
-        form.add(deadline);
+        form.add(deadlinePanel);
         form.add(reqsLabel);
         form.add(reqs);
+    
 
         JPanel buttonsRow = new JPanel(new GridBagLayout());
         buttonsRow.setOpaque(false);
@@ -221,6 +234,13 @@ public class JobOwnerPage extends JFrame {
         estimateJob.setBackground(Color.gray);
         estimateJob.setEnabled(false);
 
+        //Calendar button action listener
+         calendarBtn.addActionListener(new ActionListener() {
+         public void actionPerformed(ActionEvent e) {
+                showSimpleDateDialog();
+            }
+         });
+        
         //When all fields are filled, button will turn green and become clickable
 
         DocumentListener listener = new DocumentListener() {
@@ -267,6 +287,29 @@ public class JobOwnerPage extends JFrame {
         setContentPane(root);
 
         }
+        //Simple Date Picker Dialog
+        private void showSimpleDateDialog() {
+
+        SpinnerDateModel model = new SpinnerDateModel();
+        JSpinner dateSpinner = new JSpinner(model);
+
+        JSpinner.DateEditor editor = new JSpinner.DateEditor(dateSpinner, "yyyy-MM-dd HH:mm");
+        dateSpinner.setEditor(editor);
+  
+        int result = JOptionPane.showConfirmDialog(
+            this, 
+            dateSpinner, 
+            "Deadline", 
+            JOptionPane.OK_CANCEL_OPTION, 
+            JOptionPane.PLAIN_MESSAGE
+    );
+    
+        if (result == JOptionPane.OK_OPTION) {
+        Date selectedDate = (Date) dateSpinner.getValue();
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm");
+        deadline.setText(sdf.format(selectedDate));
+    }
+}
 
     }
 

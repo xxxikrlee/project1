@@ -1,0 +1,33 @@
+
+Data entry 0:
+Timestamp: 2025-11-05 16:02:25
+JobName: job1
+Duration: 5
+Completiontime: 5
+Requirements: Medium
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Data entry 1:
+Timestamp: 2025-11-05 16:02:56
+JobName: job1
+Duration: 5
+Completiontime: 5
+Requirements: Medium
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Data entry 2:
+Timestamp: 2025-11-07 14:56:44
+JobName: job1
+Duration: 2
+Completiontime: 7
+Requirements: Low
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Data entry 3:
+Timestamp: 2025-11-07 15:18:33
+JobName: job1
+Duration: 5
+Completiontime: 12
+Requirements: Medium
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
